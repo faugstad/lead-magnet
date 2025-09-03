@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-Sight - 2025 Bransje Rapport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #2D2D2D;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            background-color: #FFC72C;
+            color: #2D2D2D;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #2D2D2D;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #FFC72C;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding: 80px 0;
+            min-height: calc(100vh - 120px);
+            align-items: center;
+        }
+
+        .content-column {
+            max-width: 500px;
+        }
+
+        .headline {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #2D2D2D;
+        }
+
+        .sub-headline {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Form Styles */
+        .form-container {
+            transition: all 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2D2D2D;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FFC72C;
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #FFC72C;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .submit-btn, .download-btn {
+            width: 100%;
+            background-color: #FFC72C;
+            color: #2D2D2D;
+            border: none;
+            padding: 18px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .submit-btn:hover, .download-btn:hover {
+            background-color: #e6b329;
+            transform: translateY(-2px);
+        }
+
+        /* Success State */
+        .success-content {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-content.show {
+            display: block;
+        }
+
+        .success-message {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2D2D2D;
+            margin-bottom: 24px;
+        }
+
+        /* Illustration Column */
+        .illustration-column {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .illustration-container {
+            width: 400px;
+            height: 400px;
+            background-color: #FFFBEB;
+            border-radius: 50% 40% 60% 30%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .illustration {
+            width: 280px;
+            height: 280px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.3s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 0;
+                text-align: center;
+            }
+
+            .headline {
+                font-size: 36px;
+            }
+
+            .illustration-container {
+                width: 300px;
+                height: 300px;
+                order: -1;
+            }
+
+            .illustration {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .headline {
+                font-size: 28px;
+            }
+
+            .illustration-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .illustration {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">In-Sight</a>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#">Produkt</a></li>
+                        <li><a href="#">Løsninger</a></li>
+                        <li><a href="#">Ressurser</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-content">
+            <div class="content-column">
+                <div class="form-container" id="formContainer">
+                    <h1 class="headline">Få eksklusiv tilgang til vår 2025 bransje rapport</h1>
+                    <p class="sub-headline">Kom deg foran konkurrentene. Fyll ut skjemaet nedenfor for din gratis dybdeanalyse av årets viktigste markedstrender.</p>
+                    
+                    <form id="leadForm">
+                        <div class="form-group">
+                            <label for="fullName">Fullt Navn *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="workEmail">Jobb E-post *</label>
+                            <input type="email" id="workEmail" name="workEmail" required>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">Jeg samtykker til å motta markedsføringskommunikasjon og godtar personvernreglene.</label>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Få Øyeblikkelig Tilgang</button>
+                    </form>
+                </div>
+
+                <div class="success-content" id="successContent">
+                    <h2 class="success-message">Takk! Din rapport er klar.</h2>
+                    <a href="#" class="download-btn" onclick="downloadReport()">Last Ned Din Rapport</a>
+                </div>
+            </div>
+
+            <div class="illustration-column">
+                <div class="illustration-container">
+                    <svg class="illustration" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Person sitting and reading -->
+                        <g stroke="#2D2D2D" stroke-width="2" fill="none">
+                            <!-- Head -->
+                            <circle cx="140" cy="80" r="25"/>
+                            <!-- Hair -->
+                            <path d="M120 65 C125 55, 155 55, 160 65" stroke-width="3"/>
+                            
+                            <!-- Body -->
+                            <path d="M140 105 L140 160"/>
+                            <!-- Arms -->
+                            <path d="M140 125 L110 140 L105 155"/>
+                            <path d="M140 125 L170 140 L175 155"/>
+                            
+                            <!-- Legs (sitting position) -->
+                            <path d="M140 160 L120 180 L110 200"/>
+                            <path d="M140 160 L160 180 L170 200"/>
+                            
+                            <!-- Document/Report -->
+                            <rect x="95" y="145" width="30" height="20" rx="2" fill="#FFFBEB" stroke="#2D2D2D"/>
+                            
+                            <!-- Chart elements on document -->
+                            <line x1="100" y1="150" x2="120" y2="150" stroke="#FFC72C" stroke-width="1"/>
+                            <line x1="100" y1="155" x2="115" y2="155" stroke="#FFC72C" stroke-width="1"/>
+                            <line x1="100" y1="160" x2="118" y2="160" stroke="#FFC72C" stroke-width="1"/>
+                            
+                            <!-- Decorative elements -->
+                            <circle cx="200" cy="100" r="3" fill="#FFC72C"/>
+                            <circle cx="80" cy="120" r="2" fill="#FFC72C"/>
+                            <circle cx="220" cy="180" r="2" fill="#FFC72C"/>
+                            
+                            <!-- Abstract chart/data visualization -->
+                            <path d="M60 220 L80 200 L100 210 L120 190 L140 200" stroke="#FFC72C" stroke-width="2"/>
+                            <path d="M160 220 L180 205 L200 215 L220 195" stroke="#FFC72C" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form elements
+            const fullName = document.getElementById('fullName');
+            const workEmail = document.getElementById('workEmail');
+            const consent = document.getElementById('consent');
+            
+            // Reset error states
+            fullName.classList.remove('error');
+            workEmail.classList.remove('error');
+            
+            // Validation
+            let isValid = true;
+            
+            if (!fullName.value.trim()) {
+                fullName.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!workEmail.value.trim() || !workEmail.validity.valid) {
+                workEmail.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!consent.checked) {
+                isValid = false;
+                alert('Vennligst godta personvernreglene for å fortsette.');
+            }
+            
+            // If form is valid, show success state
+            if (isValid) {
+                const formContainer = document.getElementById('formContainer');
+                const successContent = document.getElementById('successContent');
+                
+                // Fade out form
+                formContainer.classList.add('fade-out');
+                
+                // Show success content after fade out
+                setTimeout(() => {
+                    formContainer.style.display = 'none';
+                    successContent.classList.add('show');
+                }, 300);
+            }
+        });
+        
+        function downloadReport() {
+            // Simulate file download
+            const link = document.createElement('a');
+            link.href = 'data:text/plain;charset=utf-8,Takk for at du lastet ned vår 2025 Bransje Rapport!';
+            link.download = '2025-bransje-rapport.txt';
+            link.click();
+        }
+    </script>
+</body>
+</html>
